@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="SuperPrecioApp.Maui.Views.ProfilePage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:SuperPrecioApp.Maui.Views.Controls"
+             Title="Perfil"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{StaticResource SpFondo}">
+
+    <Grid RowDefinitions="*,Auto">
+        <Label Grid.Row="0"
+               Text="Perfil (pendiente)"
+               FontSize="24"
+               TextColor="{StaticResource SpTexto}"
+               HorizontalOptions="Center"
+               VerticalOptions="Center" />
+
+        <controls:BottomBar Grid.Row="1" Seleccionada="Perfil" />
+    </Grid>
+</ContentPage>

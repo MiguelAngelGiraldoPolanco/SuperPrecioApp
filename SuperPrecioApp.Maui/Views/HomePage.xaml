@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="SuperPrecioApp.Maui.Views.HomePage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:SuperPrecioApp.Maui.Views.Controls"
+             Title="Inicio"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{StaticResource SpFondo}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <Grid Grid.Row="0" RowDefinitions="Auto,*" Padding="24,32,24,16" RowSpacing="24">
+
+            <!-- Cabecera -->
+            <VerticalStackLayout Grid.Row="0" Spacing="6">
+                <Label Text="Bienvenido a"
+                       FontSize="18"
+                       FontAttributes="Italic"
+                       TextColor="{StaticResource SpTextoSuave}" />
+                <Label Text="SuperPrecio"
+                       FontSize="40"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource SpTexto}" />
+                <Label Text="¿Qué quieres consultar hoy?"
+                       FontSize="16"
+                       TextColor="{StaticResource SpTextoSuave}" />
+            </VerticalStackLayout>
+
+            <!-- Las dos "caras" -->
+            <Grid Grid.Row="1" RowDefinitions="*,*" RowSpacing="20">
+
+                <Border Grid.Row="0"
+                        BackgroundColor="{StaticResource SpTarjeta}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 28"
+                        Padding="24">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSupermercadosTapped" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="8">
+                        <Label Text="🏪" FontSize="48" HorizontalOptions="Center" />
+                        <Label Text="Supermercados"
+                               FontSize="26"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource SpTexto}"
+                               HorizontalOptions="Center" />
+                        <Label Text="Elige un súper y mira sus productos"
+                               FontSize="14"
+                               TextColor="{StaticResource SpTextoSuave}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1"
+                        BackgroundColor="{StaticResource SpAcento}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 28"
+                        Padding="24">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnProductosTapped" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="8">
+                        <Label Text="🥫" FontSize="48" HorizontalOptions="Center" />
+                        <Label Text="Productos"
+                               FontSize="26"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource SpFondoOscuro}"
+                               HorizontalOptions="Center" />
+                        <Label Text="Compara precios entre supermercados"
+                               FontSize="14"
+                               TextColor="{StaticResource SpFondoOscuro}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <controls:BottomBar Grid.Row="1" Seleccionada="Inicio" />
+    </Grid>
+</ContentPage>

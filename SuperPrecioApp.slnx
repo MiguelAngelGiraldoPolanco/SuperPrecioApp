@@ -1,3 +1,7 @@
 <Solution>
+  <Project Path="SuperPrecioApp.Core/SuperPrecioApp.Core.csproj" />
+  <Project Path="SuperPrecioApp.Maui/SuperPrecioApp.Maui.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
   <Project Path="SuperPrecioApp/SuperPrecioApp.csproj" />
 </Solution>

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -8,18 +8,28 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Paquete para Entity Framework y SQLite -->
+    <!-- Necesarios para crear migraciones (Add-Migration / dotnet ef) usando este proyecto como proyecto de inicio -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.14" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.14">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-
-    <!-- AQUÍ AÑADES LA LIBRERÍA PARA LEER CSV -->
-    <PackageReference Include="CsvHelper" Version="33.0.1" />
   </ItemGroup>
+
+  <ItemGroup>
+    <!-- Toda la lógica (Data, Models, Services, Migrations) está ahora en SuperPrecioApp.Core -->
+    <ProjectReference Include="..\SuperPrecioApp.Core\SuperPrecioApp.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Las carpetas antiguas se han movido a SuperPrecioApp.Core.
+         Esta línea evita que se compilen dos veces mientras sigan existiendo aquí.
+         Cuando las borres del proyecto puedes quitar este bloque. -->
+    <Compile Remove="Data\**;Models\**;Services\**;Migrations\**" />
+    <None Remove="Data\**;Models\**;Services\**;Migrations\**" />
+  </ItemGroup>
+
 </Project>
