@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:helpers="clr-namespace:SuperPrecioApp.Maui.Helpers"
+             xmlns:views="clr-namespace:SuperPrecioApp.Maui.Views"
+             x:Class="SuperPrecioApp.Maui.Views.SupermarketsPage"
+             Title="Supermercados">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16,12" RowSpacing="10">
+
+        <Label Text="Elige un supermercado" Style="{StaticResource TituloSeccion}" />
+
+        <!-- Supermercados en fila, como "chips" -->
+        <CollectionView Grid.Row="1"
+                        x:Name="ListaSupermercados"
+                        SelectionMode="Single"
+                        SelectionChanged="OnSupermercadoSeleccionado"
+                        HeightRequest="70">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="views:SupermarketChip">
+                    <Border Padding="14,8"
+                            StrokeShape="RoundRectangle 18"
+                            StrokeThickness="1"
+                            Stroke="{StaticResource Gray300}"
+                            BackgroundColor="{StaticResource Gray100}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
+                                        <Setter Property="Stroke" Value="{StaticResource Gray300}" />
+                                        <Setter Property="StrokeThickness" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Secondary}" />
+                                        <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                        <Setter Property="StrokeThickness" Value="2" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                            <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="{StaticResource Gray900}" />
+                            <Label Text="{Binding CountText}" FontSize="11" TextColor="{StaticResource Gray600}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label Grid.Row="2" x:Name="TituloProductos" Style="{StaticResource TextoSecundario}" />
+
+        <!-- Productos que son más baratos en el supermercado elegido -->
+        <CollectionView Grid.Row="3"
+                        x:Name="ListaProductos"
+                        SelectionMode="Single"
+                        SelectionChanged="OnProductoSeleccionado">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <Label Text="Ningún producto es más barato en este supermercado."
+                       Style="{StaticResource TextoSecundario}"
+                       HorizontalOptions="Center"
+                       Margin="0,40" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="helpers:ProductItem">
+                    <Border Style="{StaticResource Tarjeta}">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+                            <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                            <Label Grid.Row="1" Text="{Binding Subtitle}" Style="{StaticResource TextoSecundario}" />
+                            <Label Grid.Column="1" Grid.RowSpan="2"
+                                   Text="{Binding PriceText}"
+                                   Style="{StaticResource TextoPrecio}"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <ActivityIndicator Grid.Row="3"
+                           x:Name="Cargando"
+                           IsRunning="False"
+                           IsVisible="False"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+    </Grid>
+
+</ContentPage>

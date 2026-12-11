@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:helpers="clr-namespace:SuperPrecioApp.Maui.Helpers"
+             x:Class="SuperPrecioApp.Maui.Views.HistoryPage"
+             Title="Historial de precios">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Padding="16,12" RowSpacing="10">
+
+        <Picker x:Name="SelectorProducto" Title="Producto" />
+
+        <Picker Grid.Row="1" x:Name="SelectorSupermercado" Title="Supermercado" />
+
+        <Button Grid.Row="2" Text="Consultar historial" Clicked="OnConsultarClicked" />
+
+        <!-- Resumen: precio actual, mínimo y máximo -->
+        <Border Grid.Row="3" x:Name="Resumen" Style="{StaticResource TarjetaDestacada}" IsVisible="False">
+            <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto">
+                <Label Text="Actual" TextColor="White" FontSize="12" HorizontalOptions="Center" />
+                <Label Grid.Column="1" Text="Mínimo" TextColor="White" FontSize="12" HorizontalOptions="Center" />
+                <Label Grid.Column="2" Text="Máximo" TextColor="White" FontSize="12" HorizontalOptions="Center" />
+
+                <Label Grid.Row="1" x:Name="ActualLabel" TextColor="White" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" />
+                <Label Grid.Row="1" Grid.Column="1" x:Name="MinimoLabel" TextColor="White" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" />
+                <Label Grid.Row="1" Grid.Column="2" x:Name="MaximoLabel" TextColor="White" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" />
+            </Grid>
+        </Border>
+
+        <CollectionView Grid.Row="4" x:Name="ListaHistorial" SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="6" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <Label x:Name="MensajeVacio"
+                       Text="Elige un producto y un supermercado."
+                       Style="{StaticResource TextoSecundario}"
+                       HorizontalOptions="Center"
+                       Margin="0,40" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="helpers:HistoryRow">
+                    <Border Style="{StaticResource Tarjeta}">
+                        <Grid ColumnDefinitions="*,Auto,90" ColumnSpacing="12">
+                            <Label Text="{Binding DateText}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding PriceText}" Style="{StaticResource TextoPrecio}" VerticalOptions="Center" />
+                            <Label Grid.Column="2"
+                                   Text="{Binding ChangeText}"
+                                   TextColor="{Binding ChangeColor}"
+                                   FontSize="13"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

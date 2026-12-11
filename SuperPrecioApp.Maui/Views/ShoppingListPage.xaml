@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:helpers="clr-namespace:SuperPrecioApp.Maui.Helpers"
+             x:Class="SuperPrecioApp.Maui.Views.ShoppingListPage"
+             Title="Lista de la compra">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16,12" RowSpacing="12">
+
+        <!-- Añadir un producto escribiendo su nombre (como la opción de la consola) -->
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Entry x:Name="ProductoEntry"
+                   Placeholder="Nombre exacto del producto"
+                   ReturnType="Done"
+                   Completed="OnAnadirClicked" />
+            <Button Grid.Column="1" Text="Añadir" Clicked="OnAnadirClicked" />
+        </Grid>
+
+        <CollectionView Grid.Row="1" x:Name="ListaCompra" SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" Margin="0,40" Spacing="4">
+                    <Label Text="Tu lista está vacía" Style="{StaticResource TituloSeccion}" HorizontalOptions="Center" />
+                    <Label Text="Añade productos desde aquí o desde la ficha de un producto."
+                           Style="{StaticResource TextoSecundario}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="helpers:ShoppingListItem">
+                    <Border Style="{StaticResource Tarjeta}">
+                        <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+                            <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                            <Label Grid.Row="1" Text="{Binding Supermarket}" Style="{StaticResource TextoSecundario}" />
+                            <Label Grid.Column="1" Grid.RowSpan="2"
+                                   Text="{Binding PriceText}"
+                                   Style="{StaticResource TextoPrecio}"
+                                   VerticalOptions="Center" />
+                            <Button Grid.Column="2" Grid.RowSpan="2"
+                                    Text="✕"
+                                    WidthRequest="40"
+                                    HeightRequest="40"
+                                    Padding="0"
+                                    CornerRadius="20"
+                                    BackgroundColor="Transparent"
+                                    TextColor="#D32F2F"
+                                    VerticalOptions="Center"
+                                    Clicked="OnQuitarClicked" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Total y botón para vaciar -->
+        <Border Grid.Row="2" Style="{StaticResource TarjetaDestacada}">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+                <Label x:Name="ContadorLabel" TextColor="White" FontSize="13" />
+                <Label Grid.Row="1" x:Name="TotalLabel" TextColor="White" FontSize="24" FontAttributes="Bold" />
+                <Button Grid.Column="1" Grid.RowSpan="2"
+                        x:Name="VaciarButton"
+                        Text="Vaciar lista"
+                        BackgroundColor="White"
+                        TextColor="{StaticResource Primary}"
+                        VerticalOptions="Center"
+                        Clicked="OnVaciarClicked" />
+            </Grid>
+        </Border>
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:helpers="clr-namespace:SuperPrecioApp.Maui.Helpers"
+             x:Class="SuperPrecioApp.Maui.Views.ProductDetailPage"
+             Title="Producto">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16,12" RowSpacing="12">
+
+        <!-- Nombre y datos del producto -->
+        <VerticalStackLayout Spacing="2">
+            <Label x:Name="NombreLabel" FontSize="22" FontAttributes="Bold" />
+            <Label x:Name="DatosLabel" Style="{StaticResource TextoSecundario}" />
+        </VerticalStackLayout>
+
+        <!-- Mejor precio -->
+        <Border Grid.Row="1" x:Name="MejorPrecioTarjeta" Style="{StaticResource TarjetaDestacada}" IsVisible="False">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12">
+                <Label Text="Mejor precio" TextColor="White" FontSize="13" />
+                <Label Grid.Row="1" x:Name="MejorPrecioLabel" TextColor="White" FontSize="28" FontAttributes="Bold" />
+                <Label Grid.Row="2" x:Name="MejorSuperLabel" TextColor="White" FontSize="14" />
+                <Button Grid.Column="1" Grid.RowSpan="3"
+                        Text="Añadir a la lista"
+                        VerticalOptions="Center"
+                        BackgroundColor="White"
+                        TextColor="{StaticResource Primary}"
+                        Clicked="OnAnadirClicked" />
+            </Grid>
+        </Border>
+
+        <Label Grid.Row="2" x:Name="AhorroLabel" Style="{StaticResource TextoSecundario}" IsVisible="False" />
+
+        <!-- Precio en cada supermercado -->
+        <CollectionView Grid.Row="3" x:Name="ListaPrecios" SelectionMode="None">
+            <CollectionView.Header>
+                <Label Text="Precio en cada supermercado" Style="{StaticResource TituloSeccion}" Margin="0,0,0,8" />
+            </CollectionView.Header>
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <Label Text="Este producto todavía no tiene precios."
+                       Style="{StaticResource TextoSecundario}"
+                       HorizontalOptions="Center"
+                       Margin="0,40" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="helpers:SupermarketPrice">
+                    <Border Style="{StaticResource Tarjeta}">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="{Binding Supermarket}" FontSize="16" FontAttributes="Bold" />
+                                <Border IsVisible="{Binding IsBest}"
+                                        Padding="6,1"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 6"
+                                        BackgroundColor="#2E7D32"
+                                        VerticalOptions="Center">
+                                    <Label Text="{Binding BadgeText}" TextColor="White" FontSize="10" FontAttributes="Bold" />
+                                </Border>
+                            </HorizontalStackLayout>
+                            <Label Grid.Row="1" Text="{Binding DateText}" Style="{StaticResource TextoSecundario}" />
+                            <Label Grid.Column="1" Grid.RowSpan="2"
+                                   Text="{Binding PriceText}"
+                                   Style="{StaticResource TextoPrecio}"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <ActivityIndicator Grid.Row="3"
+                           x:Name="Cargando"
+                           IsRunning="False"
+                           IsVisible="False"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+    </Grid>
+
+</ContentPage>
