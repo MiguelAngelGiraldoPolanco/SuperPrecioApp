@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="SuperPrecioApp.Maui.Views.ProductSupermarketsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:SuperPrecioApp.Maui.Views.Controls"
+             xmlns:mock="clr-namespace:SuperPrecioApp.Maui.Mock"
+             Title="Precios del producto"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{StaticResource SpFondo}">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" ColumnSpacing="16" Padding="24,32,24,16">
+            <Border Grid.Column="0" WidthRequest="44" HeightRequest="44" BackgroundColor="{StaticResource SpTarjeta}" StrokeThickness="0" StrokeShape="RoundRectangle 22" VerticalOptions="Center">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                </Border.GestureRecognizers>
+                <Label Text="←" FontSize="22" TextColor="{StaticResource SpTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                <Label Text="Dónde comprar" FontSize="14" FontAttributes="Italic" TextColor="{StaticResource SpTextoSuave}" />
+                <Label x:Name="Titulo" Text="Producto" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource SpTexto}" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Ordenar por -->
+        <HorizontalStackLayout Grid.Row="1" Spacing="10" Padding="24,0,24,12">
+            <Label Text="Ordenar por" FontSize="14" TextColor="{StaticResource SpTextoSuave}" VerticalOptions="Center" />
+
+            <Border x:Name="PillNombre" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="16,8">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnOrdenarNombre" />
+                </Border.GestureRecognizers>
+                <Label x:Name="TxtNombre" Text="Nombre" FontSize="14" FontAttributes="Bold" />
+            </Border>
+
+            <Border x:Name="PillPrecio" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="16,8">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnOrdenarPrecio" />
+                </Border.GestureRecognizers>
+                <Label x:Name="TxtPrecio" Text="Precio" FontSize="14" FontAttributes="Bold" />
+            </Border>
+        </HorizontalStackLayout>
+
+        <CollectionView x:Name="Lista" Grid.Row="2" SelectionMode="None" Margin="24,0">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="mock:DemoPrecio">
+                    <Border BackgroundColor="{StaticResource SpTarjeta}" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="16">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                            <Label Grid.Column="0" Text="{Binding Icono}" FontSize="28" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="{Binding Supermercado}" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource SpTexto}" />
+                                <Label Text="Más barato" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource SpAcento}" IsVisible="{Binding EsMasBarato}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="{Binding PrecioTexto}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource SpAcento}" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <controls:BottomBar Grid.Row="3" Seleccionada="Productos" />
+    </Grid>
+</ContentPage>

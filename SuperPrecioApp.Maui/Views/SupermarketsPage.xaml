@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="SuperPrecioApp.Maui.Views.SupermarketsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:SuperPrecioApp.Maui.Views.Controls"
+             xmlns:mock="clr-namespace:SuperPrecioApp.Maui.Mock"
+             Title="Supermercados"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{StaticResource SpFondo}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*" Padding="24,32,24,16">
+            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                <Label Text="Elige uno" FontSize="14" FontAttributes="Italic" TextColor="{StaticResource SpTextoSuave}" />
+                <Label Text="Supermercados" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource SpTexto}" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <CollectionView x:Name="Lista" Grid.Row="1" SelectionMode="None" Margin="24,0">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="mock:DemoSupermercado">
+                    <Border BackgroundColor="{StaticResource SpTarjeta}" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="16">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnItemTapped" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                            <Label Grid.Column="0" Text="{Binding Icono}" FontSize="32" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="{Binding Nombre}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource SpTexto}" />
+                                <Label Text="{Binding Detalle}" FontSize="13" TextColor="{StaticResource SpTextoSuave}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="›" FontSize="28" TextColor="{StaticResource SpAcento}" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <controls:BottomBar Grid.Row="2" Seleccionada="Supermercados" />
+    </Grid>
+</ContentPage>

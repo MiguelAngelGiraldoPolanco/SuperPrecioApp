@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="SuperPrecioApp.Maui.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:SuperPrecioApp.Maui.Views"
+       Shell.TabBarIsVisible="False"
+       Shell.BackgroundColor="{StaticResource SpFondo}"
+       Shell.ForegroundColor="{StaticResource SpTexto}"
+       Shell.TitleColor="{StaticResource SpTexto}"
+       Shell.TabBarBackgroundColor="{StaticResource SpFondoOscuro}"
+       Shell.TabBarForegroundColor="{StaticResource SpAcento}"
+       Shell.TabBarTitleColor="{StaticResource SpAcento}"
+       Shell.TabBarUnselectedColor="{StaticResource SpTextoSuave}">
+
+    <TabBar>
+        <ShellContent Title="Inicio"
+                      Route="Inicio"
+                      ContentTemplate="{DataTemplate views:HomePage}">
+            <ShellContent.Icon>
+                <FontImageSource Glyph="🏠" Size="24" />
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent Title="Súpers"
+                      Route="Supermercados"
+                      ContentTemplate="{DataTemplate views:SupermarketsPage}">
+            <ShellContent.Icon>
+                <FontImageSource Glyph="🏪" Size="24" />
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent Title="Productos"
+                      Route="Productos"
+                      ContentTemplate="{DataTemplate views:ProductsPage}">
+            <ShellContent.Icon>
+                <FontImageSource Glyph="🥫" Size="24" />
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent Title="Carro"
+                      Route="Carro"
+                      ContentTemplate="{DataTemplate views:CartPage}">
+            <ShellContent.Icon>
+                <FontImageSource Glyph="🛒" Size="24" />
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent Title="Perfil"
+                      Route="Perfil"
+                      ContentTemplate="{DataTemplate views:ProfilePage}">
+            <ShellContent.Icon>
+                <FontImageSource Glyph="👤" Size="24" />
+            </ShellContent.Icon>
+        </ShellContent>
+    </TabBar>
+
+</Shell>
